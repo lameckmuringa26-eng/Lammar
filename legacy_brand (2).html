@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LEGACY — Streetwear Brand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:      #FFFFFF;
+      --cream:      #FFFBF4;
+      --light:      #F5F0E8;
+      --orange:     #FF5C00;
+      --orange-lt:  #FF7A2F;
+      --yellow:     #FFD000;
+      --black:      #0D0D0D;
+      --ink:        #1A1A1A;
+      --gray:       #6B6B6B;
+      --gray-lt:    #E8E4DC;
+      --green:      #00B86B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5vw;
+      background: rgba(255,251,244,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--black);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem; letter-spacing: 0.1em;
+      color: var(--black); text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink);
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      font-weight: 600; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: var(--white);
+      padding: 0.55rem 1.5rem; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 2px solid var(--orange);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--black); border-color: var(--black); color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 0;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-left {
+      padding: 6rem 5vw 6rem 5vw;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: var(--yellow); color: var(--black);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      line-height: 0.9; letter-spacing: 0.02em;
+      color: var(--black);
+    }
+    .hero-headline .accent { color: var(--orange); display: block; }
+    .hero-sub {
+      margin-top: 1.8rem; max-width: 400px;
+      color: var(--gray); font-size: 1rem; font-weight: 400; line-height: 1.7;
+    }
+    .hero-actions { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: var(--white);
+      padding: 0.9rem 2.4rem; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 2px solid var(--orange);
+      transition: background 0.2s, color 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--black); border-color: var(--black); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--black);
+      padding: 0.9rem 2.4rem; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 2px solid var(--black);
+      transition: background 0.2s, color 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--black); color: var(--white); transform: translateY(-2px); }
+    .hero-badges {
+      margin-top: 3rem; display: flex; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .badge {
+      display: flex; flex-direction: column;
+      border-left: 3px solid var(--orange); padding-left: 0.8rem;
+    }
+    .badge-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; line-height: 1; color: var(--black);
+    }
+    .badge-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); }
+
+    /* hero right - visual panel */
+    .hero-right {
+      background: var(--orange);
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-right-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22rem; color: rgba(0,0,0,0.08);
+      line-height: 1; white-space: nowrap;
+      top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-15deg);
+      pointer-events: none; user-select: none;
+    }
+    .hero-right-card {
+      position: relative; z-index: 2;
+      background: var(--white);
+      width: 320px; padding: 2.5rem;
+      box-shadow: 12px 12px 0 var(--black);
+    }
+    .hero-card-label {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.5rem; font-weight: 700;
+    }
+    .hero-card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; line-height: 1; color: var(--black);
+    }
+    .hero-card-desc { font-size: 0.82rem; color: var(--gray); margin-top: 0.5rem; line-height: 1.5; }
+    .hero-card-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; color: var(--orange); margin-top: 1rem;
+    }
+    .hero-card-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .tag {
+      background: var(--light); color: var(--ink);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.25rem 0.6rem;
+    }
+    .hero-stamp {
+      position: absolute; bottom: 3rem; right: 3rem;
+      width: 110px; height: 110px;
+      border: 2px solid rgba(255,255,255,0.5); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      animation: spin-slow 25s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .hero-stamp svg { width: 110px; height: 110px; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--black); overflow: hidden;
+      padding: 1rem 0; white-space: nowrap; border-top: 0; border-bottom: 0;
+    }
+    .marquee-track {
+      display: inline-flex; gap: 3rem;
+      animation: marquee 16s linear infinite;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: 0.15em; color: var(--white);
+    }
+    .marquee-dot { color: var(--orange); font-size: 1.4rem; }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 7rem 5vw; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      font-weight: 700; color: var(--orange); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 0.95; letter-spacing: 0.03em; color: var(--black);
+    }
+    .section-title .accent { color: var(--orange); }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      margin-top: 4rem; align-items: center;
+    }
+    .about-visual-stack { position: relative; height: 480px; }
+    .about-card-back {
+      position: absolute; top: 0; left: 0;
+      width: 320px; height: 420px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+    }
+    .about-card-front {
+      position: absolute; top: 2.5rem; left: 2.5rem;
+      width: 320px; height: 420px;
+      background: var(--orange);
+      border: 2px solid var(--black);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-card-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 7rem; color: rgba(255,255,255,0.25);
+      writing-mode: vertical-rl; letter-spacing: 0.05em;
+    }
+    .about-card-front-inner {
+      position: absolute; inset: 1.2rem; border: 1px solid rgba(255,255,255,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .about-card-front-inner .big-l {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem; color: var(--white); opacity: 0.9; line-height: 1;
+    }
+    .about-card-front-inner .sub-l {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .about-text p { color: var(--gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.2rem; }
+    .about-text p:first-of-type { font-size: 1.1rem; color: var(--ink); font-weight: 500; }
+    .about-stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--orange); line-height: 1;
+    }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-top: 0.15rem; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--cream); }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .product-card {
+      background: var(--white); border: 2px solid var(--black);
+      overflow: hidden; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--black); }
+    .product-img-wrap { aspect-ratio: 4/5; position: relative; overflow: hidden; }
+    .product-img-fill {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-img-fill { transform: scale(1.05); }
+    .cat-tee    { background: linear-gradient(145deg, #FFE8D6 0%, #FFCBA4 100%); }
+    .cat-bag    { background: linear-gradient(145deg, #D6F0FF 0%, #A4DAFF 100%); }
+    .cat-custom { background: linear-gradient(145deg, #FFD6F0 0%, #FFA4DA 100%); }
+    .cat-pants  { background: linear-gradient(145deg, #D6FFE8 0%, #A4FFCA 100%); }
+    .product-icon {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: rgba(0,0,0,0.15); line-height: 1; user-select: none;
+    }
+    .product-badge {
+      position: absolute; top: 0.8rem; left: 0.8rem;
+      background: var(--orange); color: var(--white);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+    }
+    .product-info { padding: 1.3rem 1.5rem 1.7rem; }
+    .product-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem; letter-spacing: 0.04em; color: var(--black);
+    }
+    .product-desc { font-size: 0.78rem; color: var(--gray); margin-top: 0.3rem; line-height: 1.5; }
+    .product-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1rem; }
+    .product-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--orange); }
+    .product-price small { font-size: 0.9rem; font-family: 'Space Grotesk', sans-serif; color: var(--gray); }
+    .product-order-btn {
+      background: var(--black); color: var(--white);
+      border: none; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.45rem 1rem; cursor: pointer; transition: background 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .product-order-btn:hover { background: var(--orange); }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--black); }
+    .gallery .section-title { color: var(--white); }
+    .gallery .section-label { color: var(--yellow); }
+    .gallery-intro { color: #888; font-size: 0.9rem; max-width: 500px; margin-top: 0.6rem; }
+    .gallery-filter {
+      display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; margin-bottom: 3rem;
+    }
+    .filter-btn {
+      background: transparent; border: 1.5px solid #333; color: #888;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.4rem 1rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--orange); border-color: var(--orange); color: var(--white);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 6px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      background: #1a1a1a;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.featured { grid-column: span 2; grid-row: span 2; }
+
+    .gallery-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.06); }
+    .gp-icon {
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: 1; opacity: 0.35; user-select: none;
+    }
+
+    /* colour themes per gallery item */
+    .gc-1 { background: linear-gradient(160deg, #FF5C00 0%, #FF9A5C 100%); }
+    .gc-2 { background: linear-gradient(160deg, #FFD000 0%, #FFEBA0 100%); }
+    .gc-3 { background: linear-gradient(160deg, #0D0D0D 0%, #2a2a2a 100%); border: 1px solid #333; }
+    .gc-4 { background: linear-gradient(160deg, #004080 0%, #0070CC 100%); }
+    .gc-5 { background: linear-gradient(160deg, #400040 0%, #800080 100%); }
+    .gc-6 { background: linear-gradient(160deg, #003300 0%, #006600 100%); }
+    .gc-7 { background: linear-gradient(160deg, #FF5C00 0%, #FFD000 100%); }
+    .gc-8 { background: linear-gradient(160deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #333; }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0); 
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: flex-end;
+      padding: 1.2rem; opacity: 0;
+      transition: opacity 0.3s, background 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1; background: rgba(0,0,0,0.55);
+    }
+    .gallery-overlay-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; color: var(--white); letter-spacing: 0.05em;
+    }
+    .gallery-overlay-tag {
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--yellow); font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .gallery-upload-note {
+      margin-top: 2.5rem; padding: 1.5rem 2rem;
+      border: 1.5px dashed #333; color: #555;
+      font-size: 0.82rem; line-height: 1.6;
+    }
+    .gallery-upload-note strong { color: var(--orange); }
+
+    /* ── UPLOAD MANAGER ── */
+    .upload-manager { background: var(--cream); }
+    .upload-manager .section-title .accent { color: var(--orange); }
+
+    .upload-zone {
+      margin-top: 3rem;
+      border: 2.5px dashed var(--orange);
+      background: var(--white);
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      background: #FFF3E0; border-color: var(--black);
+    }
+    .upload-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    .upload-zone h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; color: var(--black); letter-spacing: 0.05em;
+    }
+    .upload-zone p { color: var(--gray); font-size: 0.85rem; margin-top: 0.4rem; }
+    .upload-zone .upload-hint {
+      display: inline-block; margin-top: 1.2rem;
+      background: var(--orange); color: var(--white);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.5rem 1.4rem;
+      pointer-events: none;
+    }
+
+    .upload-form {
+      margin-top: 2rem;
+      display: none; /* shown after file picked */
+      background: var(--white); border: 2px solid var(--black);
+      padding: 2rem;
+    }
+    .upload-form.visible { display: block; }
+    .upload-form h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; color: var(--black); margin-bottom: 1.2rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .form-group label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gray);
+    }
+    .form-group input, .form-group select {
+      background: var(--cream); border: 1.5px solid var(--gray-lt);
+      color: var(--ink); font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; padding: 0.55rem 0.8rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--orange); }
+    .upload-preview-strip {
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .preview-thumb {
+      width: 80px; height: 80px; object-fit: cover;
+      border: 2px solid var(--gray-lt); position: relative;
+    }
+    .preview-thumb-wrap { position: relative; display: inline-block; }
+    .preview-thumb-wrap .remove-thumb {
+      position: absolute; top: -6px; right: -6px;
+      background: var(--orange); color: var(--white);
+      border: none; border-radius: 50%; width: 18px; height: 18px;
+      font-size: 0.6rem; font-weight: 900; cursor: pointer; line-height: 18px; text-align: center;
+    }
+    .btn-upload-submit {
+      background: var(--black); color: var(--white);
+      border: 2px solid var(--black);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; padding: 0.75rem 2rem;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-upload-submit:hover { background: var(--orange); border-color: var(--orange); }
+    .btn-upload-cancel {
+      background: transparent; color: var(--gray);
+      border: 1.5px solid var(--gray-lt);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.75rem 1.5rem;
+      cursor: pointer; margin-top: 0.5rem; margin-left: 0.8rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-upload-cancel:hover { border-color: var(--black); color: var(--black); }
+
+    /* uploaded items grid */
+    .uploaded-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .uploaded-card {
+      background: var(--white); border: 2px solid var(--black);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .uploaded-card:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--black); }
+    .uploaded-card-img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      display: block;
+    }
+    .uploaded-card-placeholder {
+      width: 100%; aspect-ratio: 4/5;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: rgba(0,0,0,0.1);
+    }
+    .uploaded-card-info { padding: 0.9rem 1rem 1.1rem; }
+    .uploaded-card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; color: var(--black); letter-spacing: 0.04em;
+    }
+    .uploaded-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 0.4rem;
+    }
+    .uploaded-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--orange); }
+    .uploaded-card-cat {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; background: var(--light);
+      color: var(--gray); padding: 0.2rem 0.5rem;
+    }
+    .uploaded-card-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .card-btn-order {
+      flex: 1; background: var(--orange); color: var(--white);
+      border: none; font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.4rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .card-btn-order:hover { background: var(--black); }
+    .card-btn-remove {
+      background: transparent; color: var(--gray);
+      border: 1.5px solid var(--gray-lt);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.4rem 0.6rem;
+      cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    }
+    .card-btn-remove:hover { border-color: red; color: red; }
+
+    .upload-empty {
+      text-align: center; padding: 3rem;
+      color: var(--gray); font-size: 0.88rem;
+      border: 1.5px dashed var(--gray-lt);
+      margin-top: 2rem; display: none;
+    }
+    .upload-empty .empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .upload-success-toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--black); color: var(--white);
+      padding: 1rem 1.5rem; font-size: 0.85rem; font-weight: 600;
+      border-left: 4px solid var(--green);
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.3s;
+    }
+    .upload-success-toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--white); }
+    .pricing-table {
+      margin-top: 4rem; border: 2px solid var(--black); overflow: hidden;
+    }
+    .pricing-row {
+      display: grid; grid-template-columns: 1fr auto auto;
+      gap: 2rem; padding: 1.4rem 2rem;
+      border-bottom: 1px solid var(--gray-lt); align-items: center;
+      transition: background 0.2s;
+    }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row:hover { background: #FFF8F0; }
+    .pricing-row.header { background: var(--black); }
+    .pricing-row.header span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #888; }
+    .price-item-name { font-weight: 600; font-size: 0.95rem; color: var(--black); }
+    .price-item-sub { font-size: 0.78rem; color: var(--gray); margin-top: 0.1rem; }
+    .price-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; color: var(--orange); white-space: nowrap; text-align: right;
+    }
+    .price-avail {
+      text-align: right; font-size: 0.7rem; font-weight: 700;
+      color: var(--green); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .pricing-highlight { background: #FFF3E0 !important; border-left: 4px solid var(--orange); }
+
+    /* ── PROCESS ── */
+    .process { background: var(--orange); }
+    .process .section-title { color: var(--white); }
+    .process .section-label { color: var(--yellow); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 4rem;
+    }
+    .step {
+      background: rgba(255,255,255,0.12); padding: 2rem 1.8rem;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      position: relative;
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: rgba(255,255,255,0.15);
+      line-height: 1; position: absolute; top: 0.5rem; right: 1rem;
+    }
+    .step-title { font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 0.6rem; }
+    .step-text { font-size: 0.83rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; align-items: start; }
+    .contact-info-block { margin-bottom: 2.2rem; }
+    .contact-info-label {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.4rem; font-weight: 700;
+    }
+    .contact-info-val { font-size: 1rem; font-weight: 600; color: var(--black); }
+    .contact-info-val a { color: inherit; text-decoration: none; border-bottom: 2px solid var(--gray-lt); transition: border-color 0.2s, color 0.2s; }
+    .contact-info-val a:hover { color: var(--orange); border-color: var(--orange); }
+    .contact-box {
+      background: var(--black); padding: 2.8rem;
+      border: 2px solid var(--black);
+    }
+    .contact-box p { color: #aaa; font-size: 0.9rem; line-height: 1.8; margin-bottom: 1rem; }
+    .contact-box p:last-of-type { margin-bottom: 1.8rem; }
+    .highlight { color: var(--yellow); font-weight: 700; }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #25D366; color: var(--white);
+      padding: 0.9rem 2rem; font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: none; transition: background 0.2s, transform 0.15s;
+    }
+    .wa-btn:hover { background: #1aaa52; transform: translateY(-2px); }
+    .wa-icon { font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: var(--white);
+      padding: 2.5rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 4px solid var(--orange);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem; color: var(--white); letter-spacing: 0.1em;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-copy { font-size: 0.75rem; color: #555; }
+    .footer-tagline { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #444; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 50vw; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual-stack { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide, .gallery-item.featured { grid-column: span 1; }
+      .gallery-item.tall, .gallery-item.featured { grid-row: span 1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .pricing-row { grid-template-columns: 1fr auto; }
+      .price-avail { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .hero-stamp { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">LEG<span>A</span>CY</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#upload">Upload Items</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Custom Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">🔥 New Drop — Harare, Zimbabwe</div>
+    <h1 class="hero-headline">
+      Wear Your<br>
+      <span class="accent">Legacy.</span>
+    </h1>
+    <p class="hero-sub">
+      Premium streetwear for those who move with purpose. Custom tees, original bag pants, and pieces built to outlast the hype.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#products">Shop Collection</a>
+      <a class="btn-outline" href="#process">Custom Tee — $25</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <div class="badge-val">100%</div>
+        <div class="badge-label">Original</div>
+      </div>
+      <div class="badge">
+        <div class="badge-val">$15</div>
+        <div class="badge-label">Starting From</div>
+      </div>
+      <div class="badge">
+        <div class="badge-val">ZW</div>
+        <div class="badge-label">Local Brand</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg-text">LGC</div>
+    <div class="hero-right-card">
+      <div class="hero-card-label">⭐ Fan Favourite</div>
+      <div class="hero-card-name">Custom Tee</div>
+      <div class="hero-card-desc">Your concept. Your name. Our craft. A tee made entirely for you, delivered to your hands.</div>
+      <div class="hero-card-price">$25</div>
+      <div class="hero-card-tags">
+        <span class="tag">Made to Order</span>
+        <span class="tag">Any Design</span>
+        <span class="tag">Fast Delivery</span>
+      </div>
+    </div>
+    <div class="hero-stamp">
+      <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="55" cy="55" r="52" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text font-family="'Bebas Neue', sans-serif" font-size="9.5" fill="rgba(255,255,255,0.7)" letter-spacing="3">
+          <textPath href="#circle-path">LEGACY BRAND · STREETWEAR · HARARE ·</textPath>
+        </text>
+        <defs>
+          <path id="circle-path" d="M55,10 a45,45 0 1,1 -0.01,0"/>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">LEGACY BRAND</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">CUSTOM TEES</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">BAG PANTS</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">HARARE STREETWEAR</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">MADE DIFFERENT</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">FROM $15</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">LEGACY BRAND</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">CUSTOM TEES</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">BAG PANTS</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">HARARE STREETWEAR</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">MADE DIFFERENT</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">FROM $15</span><span class="marquee-dot"> · </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">Built on the Streets.<br><span class="accent">Defined by Culture.</span></h2>
+  <div class="about-grid">
+    <div class="about-visual-stack">
+      <div class="about-card-back"></div>
+      <div class="about-card-front">
+        <div class="about-card-text">LEGACY</div>
+        <div class="about-card-front-inner">
+          <div class="big-l">L</div>
+          <div class="sub-l">Legacy Brand · ZW</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>Legacy is more than a brand — it's a statement. We create streetwear for people who carry their identity on their sleeve, literally.</p>
+      <p>Every piece we make starts with a story. From uniquely designed bag pants that turn heads to custom tees you won't find anywhere else, Legacy is about standing out without selling out.</p>
+      <p>We design, craft, and deliver — right to your hands. Every stitch, every print, every drop is a chapter of something bigger.</p>
+      <div class="about-stat-row">
+        <div>
+          <div class="stat-val">100%</div>
+          <div class="stat-label">Original Designs</div>
+        </div>
+        <div>
+          <div class="stat-val">Custom</div>
+          <div class="stat-label">Made to Order</div>
+        </div>
+        <div>
+          <div class="stat-val">ZW</div>
+          <div class="stat-label">Proudly Local</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">The Collection</div>
+  <h2 class="section-title">What We <span class="accent">Drop.</span></h2>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img-fill cat-tee">
+          <div class="product-icon">TEE</div>
+        </div>
+        <span class="product-badge">Popular</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Street Tees</div>
+        <div class="product-desc">Core collection. Heavyweight cotton, bold silhouettes, clean graphics built for the streets.</div>
+        <div class="product-price-row">
+          <div class="product-price">$15 <small>– $20</small></div>
+          <button class="product-order-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img-fill cat-custom">
+          <div class="product-icon">CTM</div>
+        </div>
+        <span class="product-badge">Exclusive</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Custom Tee</div>
+        <div class="product-desc">Your design, your name, your Legacy. Fully customized from concept to finished piece.</div>
+        <div class="product-price-row">
+          <div class="product-price">$25</div>
+          <button class="product-order-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img-fill cat-bag">
+          <div class="product-icon">BAG</div>
+        </div>
+        <span class="product-badge">Signature</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bag Pants</div>
+        <div class="product-desc">The Legacy signature cut. Oversized, relaxed, uniquely designed for maximum street presence.</div>
+        <div class="product-price-row">
+          <div class="product-price">$15 <small>– $20</small></div>
+          <button class="product-order-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <div class="product-img-fill cat-pants">
+          <div class="product-icon">STW</div>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">General Streetwear</div>
+        <div class="product-desc">Rotating drops of curated pieces — varied silhouettes, bold prints, limited runs.</div>
+        <div class="product-price-row">
+          <div class="product-price" style="font-size:1rem; font-family:'Space Grotesk'; color:var(--gray); font-weight:600;">Inquire</div>
+          <button class="product-order-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Ask</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- UPLOAD MANAGER -->
+<section class="upload-manager" id="upload">
+  <div class="section-label">Product Upload</div>
+  <h2 class="section-title">Add Your <span class="accent">Items.</span></h2>
+  <p style="color:var(--gray);font-size:0.9rem;max-width:520px;margin-top:0.5rem;">
+    Upload photos of your tees, bag pants, and other pieces so customers can browse and order directly. Images are saved in the browser on this device.
+  </p>
+
+  <!-- Drop Zone -->
+  <div class="upload-zone" id="uploadZone">
+    <input type="file" id="fileInput" accept="image/*" multiple/>
+    <div class="upload-icon">📦</div>
+    <h3>Drag & Drop Your Photos Here</h3>
+    <p>or click to browse — JPG, PNG, WEBP supported</p>
+    <span class="upload-hint">Choose Files</span>
+  </div>
+
+  <!-- Detail form (appears after file pick) -->
+  <div class="upload-form" id="uploadForm">
+    <h4>📝 Add Item Details</h4>
+    <div id="uploadPreviewStrip" class="upload-preview-strip"></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" id="itemName" placeholder="e.g. Fire Orange Tee"/>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="itemCat">
+          <option value="Street Tee">Street Tee</option>
+          <option value="Custom Tee">Custom Tee</option>
+          <option value="Bag Pants">Bag Pants</option>
+          <option value="Streetwear">General Streetwear</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price (USD)</label>
+        <input type="text" id="itemPrice" placeholder="e.g. 20"/>
+      </div>
+      <div class="form-group">
+        <label>Sizes Available</label>
+        <input type="text" id="itemSizes" placeholder="e.g. S, M, L, XL"/>
+      </div>
+    </div>
+    <div>
+      <button class="btn-upload-submit" onclick="submitItem()">✅ Add to Shop</button>
+      <button class="btn-upload-cancel" onclick="cancelUpload()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Uploaded items display -->
+  <div id="uploadedGrid" class="uploaded-grid"></div>
+  <div class="upload-empty" id="uploadEmpty">
+    <div class="empty-icon">🛍️</div>
+    <p>No items uploaded yet. Add your first product above and it will appear here for customers to see.</p>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="upload-success-toast" id="toast">✅ Item added to your shop!</div>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="section-label">Gallery</div>
+  <h2 class="section-title">The <span style="color:var(--yellow)">Look.</span></h2>
+  <p class="gallery-intro">A visual snapshot of the Legacy world — fits, pieces, culture. Upload your photos to show your Legacy.</p>
+
+  <div class="gallery-filter">
+    <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('tees', this)">Tees</button>
+    <button class="filter-btn" onclick="filterGallery('pants', this)">Bag Pants</button>
+    <button class="filter-btn" onclick="filterGallery('custom', this)">Custom</button>
+    <button class="filter-btn" onclick="filterGallery('fits', this)">Full Fits</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <div class="gallery-item featured gc-1" data-cat="tees custom fits">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:9rem; color:rgba(255,255,255,0.2)">L</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Custom Tee</div>
+        <div class="gallery-overlay-name">Orange Drop Vol.1</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-2" data-cat="tees">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:5rem; color:rgba(0,0,0,0.15)">TEE</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Street Tee</div>
+        <div class="gallery-overlay-name">Yellow Standard</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-3 tall" data-cat="pants fits">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:6rem; color:rgba(255,255,255,0.1)">BAG</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Bag Pants</div>
+        <div class="gallery-overlay-name">Night Edition</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-4" data-cat="tees fits">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:4.5rem; color:rgba(255,255,255,0.15)">TEE</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Street Tee</div>
+        <div class="gallery-overlay-name">Blue Heat</div>
+      </div>
+    </div>
+
+    <div class="gallery-item wide gc-7" data-cat="custom fits">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:7rem; color:rgba(255,255,255,0.15)">LEGACY</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Custom</div>
+        <div class="gallery-overlay-name">Fire Collab</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-5" data-cat="pants">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:5rem; color:rgba(255,255,255,0.15)">BAG</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Bag Pants</div>
+        <div class="gallery-overlay-name">Purple Haze</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-6" data-cat="fits">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:5rem; color:rgba(255,255,255,0.15)">FIT</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Full Fit</div>
+        <div class="gallery-overlay-name">Green Season</div>
+      </div>
+    </div>
+
+    <div class="gallery-item gc-8" data-cat="custom tees">
+      <div class="gallery-placeholder">
+        <div class="gp-icon" style="font-size:5rem; color:rgba(255,255,255,0.1)">CTM</div>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-tag">Custom Tee</div>
+        <div class="gallery-overlay-name">Midnight Custom</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="gallery-upload-note">
+    📸 <strong>Want to be featured?</strong> Send your Legacy fit pics to <strong style="color:#888">lameckbmuringa@gmail.com</strong> or WhatsApp <strong style="color:#888">+263 785 991 182</strong> and we'll add you to the gallery.
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">What It Costs</div>
+  <h2 class="section-title">Straight Prices.<br><span class="accent">No Gimmicks.</span></h2>
+  <div class="pricing-table">
+    <div class="pricing-row header">
+      <span>Item</span>
+      <span>Price (USD)</span>
+      <span>Status</span>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="price-item-name">Street Tee — Standard</div>
+        <div class="price-item-sub">Core collection, pre-designed graphics</div>
+      </div>
+      <div class="price-tag">$15</div>
+      <div class="price-avail">In Stock</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="price-item-name">Street Tee — Premium</div>
+        <div class="price-item-sub">Special edition, limited runs</div>
+      </div>
+      <div class="price-tag">$20</div>
+      <div class="price-avail">In Stock</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="price-item-name">Bag Pants — Standard</div>
+        <div class="price-item-sub">Signature Legacy cut, original design</div>
+      </div>
+      <div class="price-tag">$15</div>
+      <div class="price-avail">In Stock</div>
+    </div>
+    <div class="pricing-row">
+      <div>
+        <div class="price-item-name">Bag Pants — Premium</div>
+        <div class="price-item-sub">Special design, limited availability</div>
+      </div>
+      <div class="price-tag">$20</div>
+      <div class="price-avail">In Stock</div>
+    </div>
+    <div class="pricing-row pricing-highlight">
+      <div>
+        <div class="price-item-name">Custom Tee — Your Design</div>
+        <div class="price-item-sub">Fully personalized, made to order — your concept on your tee</div>
+      </div>
+      <div class="price-tag">$25</div>
+      <div class="price-avail">Order Now</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">Custom Orders</div>
+  <h2 class="section-title">How It Works.</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Reach Out</div>
+      <div class="step-text">WhatsApp or email us with what you want. Tell us your idea, style, and size.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">We Design It</div>
+      <div class="step-text">Our team turns your concept into a print-ready design. We'll share a preview for your approval.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">You Confirm</div>
+      <div class="step-text">Happy with the design? Give us the go-ahead and we begin production on your piece.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">We Deliver</div>
+      <div class="step-text">Your finished Legacy piece lands in your hands. Wear it. Own it. Build yours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Ready to <span class="accent">Order?</span><br>Talk to Us.</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-block">
+        <div class="contact-info-label">WhatsApp / Call</div>
+        <div class="contact-info-val">
+          <a href="tel:+263785991182">+263 785 991 182</a>
+        </div>
+      </div>
+      <div class="contact-info-block">
+        <div class="contact-info-label">Email</div>
+        <div class="contact-info-val">
+          <a href="mailto:lameckbmuringa@gmail.com">lameckbmuringa@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-info-block">
+        <div class="contact-info-label">Location</div>
+        <div class="contact-info-val">Harare, Zimbabwe</div>
+      </div>
+      <div class="contact-info-block">
+        <div class="contact-info-label">Response Time</div>
+        <div class="contact-info-val">Usually within a few hours</div>
+      </div>
+    </div>
+    <div class="contact-box">
+      <p><span class="highlight">The easiest way to order</span> is to drop us a message on WhatsApp at <span class="highlight">+263 785 991 182</span>.</p>
+      <p>Let us know: what item you want, your size, and — for custom tees — your design idea or any reference images.</p>
+      <p>For custom orders, turnaround is typically a few days from design approval to delivery. We'll keep you updated every step of the way.</p>
+      <a class="wa-btn" href="https://wa.me/263785991182?text=Hi%20Legacy!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener">
+        <span class="wa-icon">💬</span> Message on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LEG<span>A</span>CY</div>
+  <div class="footer-tagline">Streetwear · Culture · Harare, ZW</div>
+  <div class="footer-copy">© 2026 Legacy Brand. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── GALLERY FILTER ──
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const cats = item.dataset.cat || '';
+      if (cat === 'all' || cats.includes(cat)) {
+        item.style.opacity = '1';
+        item.style.pointerEvents = '';
+      } else {
+        item.style.opacity = '0.15';
+        item.style.pointerEvents = 'none';
+      }
+    });
+  }
+
+  // ── UPLOAD MANAGER ──
+  let pendingFiles = [];
+  let shopItems = JSON.parse(localStorage.getItem('legacyShopItems') || '[]');
+
+  // Drag & Drop
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag-over');
+    handleFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+  });
+  document.getElementById('fileInput').addEventListener('change', e => {
+    handleFiles(Array.from(e.target.files));
+    e.target.value = '';
+  });
+
+  function handleFiles(files) {
+    if (!files.length) return;
+    pendingFiles = files;
+    const strip = document.getElementById('uploadPreviewStrip');
+    strip.innerHTML = '';
+    files.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const wrap = document.createElement('div');
+        wrap.className = 'preview-thumb-wrap';
+        wrap.innerHTML = `<img class="preview-thumb" src="${ev.target.result}"/>
+          <button class="remove-thumb" onclick="removeThumb(${i})">✕</button>`;
+        strip.appendChild(wrap);
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('uploadForm').classList.add('visible');
+    document.getElementById('itemName').focus();
+  }
+
+  function removeThumb(i) {
+    pendingFiles.splice(i, 1);
+    if (!pendingFiles.length) cancelUpload();
+    else handleFiles(pendingFiles);
+  }
+
+  function cancelUpload() {
+    pendingFiles = [];
+    document.getElementById('uploadForm').classList.remove('visible');
+    document.getElementById('uploadPreviewStrip').innerHTML = '';
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemSizes').value = '';
+  }
+
+  function submitItem() {
+    const name = document.getElementById('itemName').value.trim() || 'Untitled Item';
+    const cat  = document.getElementById('itemCat').value;
+    const price = document.getElementById('itemPrice').value.trim() || '—';
+    const sizes = document.getElementById('itemSizes').value.trim();
+
+    if (!pendingFiles.length) { alert('Please select at least one image.'); return; }
+
+    let loaded = 0;
+    pendingFiles.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const item = { id: Date.now() + Math.random(), name, cat, price, sizes, img: ev.target.result };
+        shopItems.push(item);
+        loaded++;
+        if (loaded === pendingFiles.length) {
+          localStorage.setItem('legacyShopItems', JSON.stringify(shopItems));
+          renderShopItems();
+          cancelUpload();
+          showToast('✅ ' + pendingFiles.length + ' item(s) added to your shop!');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function removeItem(id) {
+    if (!confirm('Remove this item from your shop?')) return;
+    shopItems = shopItems.filter(i => i.id !== id);
+    localStorage.setItem('legacyShopItems', JSON.stringify(shopItems));
+    renderShopItems();
+  }
+
+  function renderShopItems() {
+    const grid = document.getElementById('uploadedGrid');
+    const empty = document.getElementById('uploadEmpty');
+    grid.innerHTML = '';
+    if (!shopItems.length) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    shopItems.forEach(item => {
+      const waMsg = encodeURIComponent(`Hi Legacy! I want to order the "${item.name}" (${item.cat}) for $${item.price}. Sizes: ${item.sizes || 'any'}.`);
+      const card = document.createElement('div');
+      card.className = 'uploaded-card';
+      card.innerHTML = `
+        <img class="uploaded-card-img" src="${item.img}" alt="${item.name}"/>
+        <div class="uploaded-card-info">
+          <div class="uploaded-card-name">${item.name}</div>
+          <div class="uploaded-card-meta">
+            <div class="uploaded-card-price">$${item.price}</div>
+            <div class="uploaded-card-cat">${item.cat}</div>
+          </div>
+          ${item.sizes ? `<div style="font-size:0.72rem;color:var(--gray);margin-top:0.3rem;">Sizes: ${item.sizes}</div>` : ''}
+          <div class="uploaded-card-actions">
+            <button class="card-btn-order" onclick="window.open('https://wa.me/263785991182?text=${waMsg}','_blank')">Order via WhatsApp</button>
+            <button class="card-btn-remove" onclick="removeItem(${item.id})">✕</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // Init on load
+  renderShopItems();
+  if (!shopItems.length) document.getElementById('uploadEmpty').style.display = 'block';
+</script>
+
+
+</body>
+</html>
